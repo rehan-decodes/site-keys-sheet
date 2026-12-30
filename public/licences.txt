@@ -1,0 +1,13 @@
+Site Keys Sheet is MIT. It ships the work below, and no other package.
+
+========================================================================
+Public Suffix List (endings with more than one part)
+Licence: Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/
+https://publicsuffix.org/list/
+The shortened list is in src/data/endings.txt, and scripts/refresh-suffixes.ts makes it.
+========================================================================
+
+========================================================================
+Inter and Bricolage Grotesque
+Licence: SIL Open Font License 1.1, see fonts/Inter-LICENSE.txt and fonts/BricolageGrotesque-LICENSE.txt
+========================================================================

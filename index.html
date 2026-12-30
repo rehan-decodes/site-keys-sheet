@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Keys Sheet: who holds the keys to your website?</title>
+    <meta name="description" content="Type your domain and get a half-filled sheet of who holds each key to your website. No passwords and no account. Print it or keep the file." />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#FAFAF7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Site Keys Sheet</span>
+      <a href="https://rehanurrashid.com/open-source/website-handover-checklist/" target="_blank" rel="noopener">The 12 keys explained</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>If your web developer vanished tomorrow, what could you still get into?</h1>
+        <p class="lead">Type your domain and the first rows fill in from public records. Answer the rest, then print the sheet and send the questions you could not answer.</p>
+        <form id="ask" novalidate>
+          <label for="domain">Type your website address</label>
+          <div class="ask">
+            <input id="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="problem privacy" />
+            <button class="main" id="look">Look it up</button>
+          </div>
+          <p class="problem" id="problem" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="link" id="skip">Skip, I will fill it in myself</button>
+            <button type="button" class="link" id="load">Load a saved sheet</button>
+          </div>
+          <p class="hint" id="privacy">Only the domain is sent: to its registry and registrar (through rdap.org if needed), to a DNS service (Google or Cloudflare) and to RIPE for the network. What you type on the sheet stays in this tab until you save it.</p>
+          <noscript><p class="problem">This sheet runs in your browser and needs JavaScript.</p></noscript>
+        </form>
+        <ul class="legend" aria-label="What the keys mean">
+          <li id="legend-ours"><b>A full key:</b> we hold it.</li>
+          <li id="legend-theirs"><b>An outline:</b> someone else does.</li>
+          <li id="legend-unknown"><b>Dotted:</b> nobody has said yet.</li>
+        </ul>
+      </div>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+      <p class="sr" id="live" role="status"></p>
+
+      <div class="desk">
+        <section class="paper" id="paper" aria-labelledby="h-sheet" tabindex="-1">
+          <div class="title">
+            <h2 id="h-sheet">Who holds the keys to</h2>
+            <input id="site" type="text" aria-label="Website on this sheet" placeholder="your website" autocomplete="off" spellcheck="false" />
+            <div class="count"><span id="keys" aria-hidden="true"></span><b id="known"></b></div>
+          </div>
+          <ol id="rows"></ol>
+        </section>
+        <div class="rail">
+          <section class="card" aria-labelledby="h-ask">
+            <h2 id="h-ask">Ask for this</h2>
+            <p class="hint" id="ask-help">Built from the rows that are still unknown. Send it to whoever built or looks after the site.</p>
+            <textarea id="message" readonly aria-labelledby="h-ask" aria-describedby="ask-help"></textarea>
+            <div class="actions"><button type="button" class="main" id="copy">Copy the message</button></div>
+            <p class="hint" id="copied" role="status"></p>
+          </section>
+          <section class="card" aria-labelledby="h-keep">
+            <h2 id="h-keep">Keep it</h2>
+            <div class="keep">
+              <button type="button" class="plain" id="print">Print one page</button>
+              <button type="button" class="plain" id="save">Save the sheet</button>
+              <button type="button" class="plain" id="ics">Dates for your calendar</button>
+              <button type="button" class="plain" id="csv">Spreadsheet (CSV)</button>
+            </div>
+            <p class="hint" id="kept" role="status"></p>
+            <p class="hint">There is no account and no copy online. Keep the saved file, and load it here next time.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>For your own website, or one you are taking over with permission. It shows public technical records and never asks for a password.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/site-keys-sheet" target="_blank" rel="noopener">Code on GitHub</a>.
+        <a href="licences.txt" target="_blank">Licences</a>.
+      </p>
+    </footer>
+    <section id="sheet-print" aria-hidden="true"></section>
+    <dialog id="sure" aria-labelledby="sure-text">
+      <form method="dialog">
+        <p id="sure-text"></p>
+        <div class="actions"><button class="main" value="stay">Keep my answers</button><button class="plain" value="go" id="sure-go">Replace them</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/ui.ts"></script>
+  </body>
+</html>

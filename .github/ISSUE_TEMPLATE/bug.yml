@@ -1,0 +1,22 @@
+name: Bug or wrong name
+description: Something broke, or the page named the wrong company
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented names and notes. Never paste real client data or a password here, because issues are public.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did, and what happened
+    validations: { required: true }
+  - type: textarea
+    id: record
+    attributes:
+      label: The record, if a name was wrong or missing
+      description: The mail server or name server as the sheet shows it. The domain only if it is your own and you do not mind.
+      placeholder: mx1.example-mail.com
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows
