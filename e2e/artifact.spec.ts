@@ -54,7 +54,7 @@ test('the build for launch day has the page and the repo', () => {
   execFileSync(process.execPath, ['scripts/artifact.ts', '--live', `--out=${file}`]);
   const text = readFileSync(file, 'utf8');
   rmSync('test-results-live', { recursive: true });
-  expect(links(text)).toEqual(['https://github.com/rehan-decodes/site-keys-sheet', 'https://rehanurrashid.com', 'https://rehanurrashid.com/open-source/website-handover-checklist/']);
+  expect(links(text)).toEqual(['https://github.com/rehan-decodes/site-keys-sheet', 'https://rehanurrashid.com', 'https://rehanurrashid.com/website-handover-checklist/']);
   expect(text).not.toContain('link added at launch');
 });
 

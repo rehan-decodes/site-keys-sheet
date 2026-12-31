@@ -83,4 +83,4 @@ No package is shipped to your browser. The list of endings like `co.uk` comes fr
 
 ## License
 
-MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What each of the 12 keys is for is on [the project page](https://rehanurrashid.com/open-source/website-handover-checklist/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
+MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What each of the 12 keys is for is on [the project page](https://rehanurrashid.com/website-handover-checklist/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
