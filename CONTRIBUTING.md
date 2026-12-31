@@ -17,6 +17,8 @@ To add a case:
 2. For a registry that answers in its own way, add an invented answer to `tests/rdap.test.ts` and watch it fail first.
 3. For a password that wasn't noticed, or a normal note that was, add an invented one to `tests/sheet.test.ts`.
 
+`npm run artifact` puts a version without the lookup into one file, `dist-artifact/index.html`, for a Claude artifact. It shares the rows, the message and the styles with the tool, and the browser tests run on it too.
+
 Use invented domains and people only. `npm run endings` refreshes the list of endings, and `npm run live` checks real registries by hand.
 
 A change that adds a password field, or that guesses a host behind a proxy, won't be merged.

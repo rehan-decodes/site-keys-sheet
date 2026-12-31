@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Who holds the keys to your website?</title>
+    <meta name="description" content="Fill a one-page sheet for an invented bakery site, spot the missing keys and copy a polite message to the developer. Works with your own answers too." />
+    <meta name="claude:search" content="A one-page sheet of the 12 accounts behind a website, such as the domain, DNS, hosting and email. The visitor reads a filled example for an invented bakery, finds three rows in trouble, then copies a message to the web developer, or fills in an empty sheet. Looks like paper with small key icons. Also called a website handover checklist or an access list." />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Site Keys Sheet</span>
+      <a href="https://rehanurrashid.com/open-source/website-handover-checklist/" target="_blank" rel="noopener">Look up your real domain</a>
+    </header>
+    <main>
+      <section class="view" id="start">
+        <div class="intro">
+          <h1 tabindex="-1">Who holds the keys to your website?</h1>
+          <p class="lead">Behind one website sit a domain, hosting, email and a pile of other accounts, each with its own login. This sheet has a row for 12 of them. You say who can get in, and it writes a message about the ones nobody can answer.</p>
+          <ul class="legend" aria-label="What the keys mean">
+            <li id="legend-ours"><b>A full key:</b> we hold it.</li>
+            <li id="legend-theirs"><b>An outline:</b> someone else does.</li>
+            <li id="legend-unknown"><b>Dotted:</b> nobody has said yet.</li>
+          </ul>
+        </div>
+        <div class="pick">
+          <button type="button" id="see">
+            <span class="keys" id="keys-bakery" aria-hidden="true"></span>
+            <b>Look at an example</b>
+            <span>Sunny Bakery, an invented shop. Three of its 12 rows are in trouble. Can you find them?</span>
+          </button>
+          <button type="button" id="mine">
+            <span class="keys" id="keys-empty" aria-hidden="true"></span>
+            <b>Fill in my own</b>
+            <span>Twelve empty rows with one short question each. What you type stays on this page.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="view" id="find" hidden>
+        <div class="intro">
+          <h1 tabindex="-1" id="find-h">Which three rows would worry you?</h1>
+          <p class="lead" id="find-lead">Sara owns Sunny Bakery. Lena runs the shop and Nadia does the books. Tom built the website and looked after it until last summer. Then he moved away. Sara filled in this sheet, and three rows need her attention.</p>
+        </div>
+        <div class="paper">
+          <div class="title">
+            <h2>Who holds the keys to</h2>
+            <p class="site">sunny-bakery.example</p>
+            <p class="small" id="find-day"></p>
+          </div>
+          <ol id="puzzle"></ol>
+        </div>
+        <div class="bar" id="bar">
+          <p id="marked" role="status"></p>
+          <button type="button" class="main" id="check">Check my three</button>
+        </div>
+        <div class="card" id="next" hidden>
+          <h2>What Sara does next</h2>
+          <p>She renews the domain herself, today. The other two go in a message to Tom, who built the site.</p>
+          <div class="actions">
+            <button type="button" class="main" id="to-message">Show me the message</button>
+            <button type="button" class="plain" id="to-mine">Fill in my own sheet</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="desk" hidden>
+        <div class="intro">
+          <h1 tabindex="-1" id="desk-h"></h1>
+          <p class="lead" id="desk-lead"></p>
+          <div class="actions">
+            <button type="button" class="link" id="jump">Go to the message</button>
+            <button type="button" class="link" id="home">Back to the start</button>
+          </div>
+        </div>
+        <div class="desk">
+          <div class="paper">
+            <div class="title">
+              <h2>Who holds the keys to</h2>
+              <input id="site" type="text" maxlength="90" aria-label="Website on this sheet" placeholder="your website" autocomplete="off" spellcheck="false" />
+              <div class="count"><span class="keys" id="keys" aria-hidden="true"></span><b id="known"></b></div>
+            </div>
+            <ol id="rows"></ol>
+          </div>
+          <div class="rail">
+            <section class="card" id="to-send" aria-labelledby="h-ask">
+              <h2 id="h-ask" tabindex="-1">Ask for this</h2>
+              <p class="hint" id="ask-help">It asks about the rows on Unknown. Send it to whoever built the site.</p>
+              <textarea id="message" readonly aria-labelledby="h-ask" aria-describedby="ask-help"></textarea>
+              <div class="actions"><button type="button" class="main" id="copy">Copy the message</button></div>
+              <p class="hint" id="copied" role="status"></p>
+            </section>
+            <section class="card" aria-labelledby="h-text">
+              <h2 id="h-text">Keep the sheet</h2>
+              <p class="hint" id="text-help">Nothing is saved here. Paste it into a note, or an email to yourself.</p>
+              <textarea id="text" readonly aria-labelledby="h-text" aria-describedby="text-help"></textarea>
+              <div class="actions"><button type="button" class="plain" id="copy-text">Copy the whole sheet</button></div>
+              <p class="hint" id="copied-text" role="status"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Sunny Bakery, its people and its records are invented. This page looks nothing up, stores nothing and sends nothing. It uses no AI.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/site-keys-sheet" target="_blank" rel="noopener">Code on GitHub</a>.
+      </p>
+    </footer>
+    <script type="module" src="/src/artifact.ts"></script>
+  </body>
+</html>
